@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: messagey
+      POSTGRES_PASSWORD: "3fdmbUURKhjQirlZci5ZJYmDn6pV---x"
+    volumes:
+      - messagey_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "NicZThXCJqq_A-ZpevHVudgrKfDopmAA"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: messagey_test
+      POSTGRES_PASSWORD: "PbTPsxj_N-5SxK3JSRHnVqrpNMREK5Gw"
+    volumes:
+      - messagey_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "ERJO_5xEtA8I5WyaT3AvWrW6DGbgkfM5"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  messagey_data:
+  messagey_test_data:
